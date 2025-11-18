@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Quiz App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f4f4f4;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .score-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #dff0d8;
+            border-radius: 5px;
+            color: #3c763d;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Simple Quiz App</h2>
+
+    <form method="POST">
+        {% for q in quiz_data %}
+        <div class="question">
+            <strong>{{ loop.index }}. {{ q.question }}</strong><br>
+
+            {% for opt in q.options %}
+            <label>
+                <input type="radio" name="q{{ loop.parent.loop.index0 }}" value="{{ opt }}" required>
+                {{ opt }}
+            </label><br>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <button type="submit">Submit Quiz</button>
+    </form>
+
+    {% if score is not none %}
+    <div class="score-box">
+        Your Score: <strong>{{ score }} / {{ quiz_data|length }}</strong>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
